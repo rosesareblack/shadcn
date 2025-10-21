@@ -1,18 +1,18 @@
-import { ArrowRight, Calendar, Clock, User, TrendingUp, Sparkles, BookOpen } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, BookOpen, ChevronRight, Clock, FileText, Search } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 // Sample blog posts data
 const featuredPost = {
   id: 1,
   title: 'Building Modern Web Applications with Next.js 15',
-  excerpt: 'Discover the latest features and best practices for creating lightning-fast, SEO-optimized web applications using Next.js 15 and React 19.',
+  excerpt:
+    'Discover the latest features and best practices for creating lightning-fast, SEO-optimized web applications using Next.js 15 and React 19.',
   author: 'Sarah Johnson',
   date: '2025-10-20',
   readTime: '8 min read',
   category: 'Web Development',
-  image: '/api/placeholder/1200/600',
   slug: 'building-modern-web-apps-nextjs-15'
 }
 
@@ -46,233 +46,233 @@ const recentPosts = [
     readTime: '15 min read',
     category: 'Performance',
     slug: 'react-performance-optimization'
+  },
+  {
+    id: 5,
+    title: 'Understanding Server Components in React',
+    excerpt: 'A comprehensive guide to server components and how they change the React mental model.',
+    author: 'Jordan Lee',
+    date: '2025-10-10',
+    readTime: '11 min read',
+    category: 'React',
+    slug: 'understanding-server-components'
+  },
+  {
+    id: 6,
+    title: 'CSS Grid and Flexbox: A Complete Guide',
+    excerpt: 'Master modern CSS layout techniques with practical examples and best practices.',
+    author: 'Taylor Smith',
+    date: '2025-10-08',
+    readTime: '14 min read',
+    category: 'CSS',
+    slug: 'css-grid-flexbox-guide'
+  },
+  {
+    id: 7,
+    title: 'Building Accessible Web Applications',
+    excerpt: 'Learn how to create inclusive web experiences that work for everyone.',
+    author: 'Morgan Davis',
+    date: '2025-10-05',
+    readTime: '9 min read',
+    category: 'Accessibility',
+    slug: 'building-accessible-web-apps'
   }
 ]
 
 const categories = [
-  { name: 'Web Development', count: 24, icon: '🌐' },
-  { name: 'TypeScript', count: 18, icon: '📘' },
-  { name: 'Design Systems', count: 12, icon: '🎨' },
-  { name: 'Performance', count: 15, icon: '⚡' },
-  { name: 'Best Practices', count: 21, icon: '✨' },
-  { name: 'Tutorials', count: 30, icon: '📚' }
+  { name: 'Web Development', count: 24, slug: 'web-development' },
+  { name: 'TypeScript', count: 18, slug: 'typescript' },
+  { name: 'Design Systems', count: 12, slug: 'design-systems' },
+  { name: 'Performance', count: 15, slug: 'performance' },
+  { name: 'React', count: 21, slug: 'react' },
+  { name: 'CSS', count: 16, slug: 'css' },
+  { name: 'Accessibility', count: 14, slug: 'accessibility' },
+  { name: 'Best Practices', count: 28, slug: 'best-practices' }
 ]
 
 export default function BlogHomePage() {
   return (
-    <div className='mx-auto w-full max-w-7xl'>
-      {/* Hero Section */}
-      <section className='relative mb-16 overflow-hidden rounded-3xl bg-gradient-to-br from-primary/10 via-accent/5 to-secondary/10 px-8 py-20 md:px-16 md:py-28'>
-        <div className='relative z-10'>
-          <div className='mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary'>
-            <Sparkles className='size-4' />
-            Welcome to Our Blog
-          </div>
-          <h1 className='mb-6 text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl'>
-            Insights, Stories & 
-            <span className='bg-gradient-to-r from-primary to-chart-1 bg-clip-text text-transparent'> Ideas</span>
-          </h1>
-          <p className='mb-8 max-w-2xl text-lg text-muted-foreground md:text-xl'>
-            Explore our collection of articles on web development, design, and technology. 
-            Stay updated with the latest trends and best practices.
-          </p>
-          <div className='flex flex-wrap gap-4'>
-            <Button size='lg' className='group'>
-              Start Reading
-              <ArrowRight className='ml-2 size-4 transition-transform group-hover:translate-x-1' />
-            </Button>
-            <Button size='lg' variant='outline'>
-              <BookOpen className='mr-2 size-4' />
-              Browse Topics
-            </Button>
-          </div>
+    <div className='mx-auto w-full max-w-[1400px]'>
+      {/* Breadcrumb Navigation - Apple Developer style */}
+      <nav className='mb-8 flex items-center gap-2 text-sm text-muted-foreground'>
+        <Link href='/' className='transition-colors hover:text-foreground'>
+          Home
+        </Link>
+        <ChevronRight className='size-4' />
+        <span className='text-foreground'>Blog</span>
+      </nav>
+
+      {/* Header Section - Clean and minimal */}
+      <header className='mb-16'>
+        <h1 className='mb-4 text-5xl font-semibold tracking-tight md:text-6xl'>Documentation & Articles</h1>
+        <p className='mb-8 max-w-3xl text-xl text-muted-foreground'>
+          Technical articles, guides, and best practices for modern web development.
+        </p>
+
+        {/* Search Bar - VS Code style */}
+        <div className='relative max-w-2xl'>
+          <Search className='absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground' />
+          <input
+            type='text'
+            placeholder='Search documentation...'
+            className='h-12 w-full rounded-lg border bg-background pl-12 pr-4 text-base outline-none transition-all placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20'
+          />
         </div>
-        
-        {/* Decorative elements */}
-        <div className='absolute -right-20 -top-20 size-64 rounded-full bg-primary/20 blur-3xl' />
-        <div className='absolute -bottom-20 -left-20 size-64 rounded-full bg-chart-1/20 blur-3xl' />
+      </header>
+
+      {/* Quick Links / Categories - VS Code sidebar style */}
+      <section className='mb-16'>
+        <h2 className='mb-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground'>Browse by Topic</h2>
+        <div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+          {categories.map((category) => (
+            <a
+              key={category.slug}
+              href={`#${category.slug}`}
+              className='group flex items-center justify-between rounded-lg border bg-card p-4 transition-all hover:border-primary hover:shadow-sm'
+            >
+              <div>
+                <div className='font-medium transition-colors group-hover:text-primary'>{category.name}</div>
+                <div className='text-sm text-muted-foreground'>{category.count} articles</div>
+              </div>
+              <ChevronRight className='size-4 text-muted-foreground opacity-0 transition-all group-hover:opacity-100' />
+            </a>
+          ))}
+        </div>
       </section>
 
-      {/* Featured Post */}
-      <section className='mb-16'>
+      {/* Featured Article - Apple Developer clean style */}
+      <section className='mb-20'>
+        <div className='mb-6 flex items-center gap-3'>
+          <div className='flex size-10 items-center justify-center rounded-lg bg-primary/10'>
+            <BookOpen className='size-5 text-primary' />
+          </div>
+          <div>
+            <h2 className='text-2xl font-semibold'>Featured Article</h2>
+            <p className='text-sm text-muted-foreground'>Recommended reading</p>
+          </div>
+        </div>
+
+        <article className='group overflow-hidden rounded-xl border bg-card transition-all hover:shadow-lg'>
+          <div className='p-8 md:p-10'>
+            <div className='mb-4 flex items-center gap-2 text-sm'>
+              <span className='rounded-md bg-primary/10 px-2.5 py-1 font-medium text-primary'>
+                {featuredPost.category}
+              </span>
+              <span className='text-muted-foreground'>·</span>
+              <span className='text-muted-foreground'>{featuredPost.readTime}</span>
+            </div>
+
+            <h3 className='mb-4 text-3xl font-semibold leading-tight transition-colors group-hover:text-primary md:text-4xl'>
+              {featuredPost.title}
+            </h3>
+
+            <p className='mb-6 max-w-3xl text-lg leading-relaxed text-muted-foreground'>{featuredPost.excerpt}</p>
+
+            <div className='flex items-center justify-between'>
+              <div className='flex items-center gap-4 text-sm text-muted-foreground'>
+                <span>{featuredPost.author}</span>
+                <span>·</span>
+                <time dateTime={featuredPost.date}>
+                  {new Date(featuredPost.date).toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                  })}
+                </time>
+              </div>
+
+              <Button variant='ghost' className='group/btn gap-1 text-primary'>
+                Read article
+                <ArrowRight className='size-4 transition-transform group-hover/btn:translate-x-0.5' />
+              </Button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      {/* Recent Articles - Clean list style */}
+      <section className='mb-20'>
         <div className='mb-8 flex items-center justify-between'>
           <div>
-            <h2 className='text-3xl font-bold tracking-tight'>Featured Article</h2>
-            <p className='mt-2 text-muted-foreground'>Our top pick for you this week</p>
+            <h2 className='text-2xl font-semibold'>Recent Articles</h2>
+            <p className='mt-1 text-sm text-muted-foreground'>Latest technical content</p>
           </div>
-          <TrendingUp className='size-8 text-primary' />
-        </div>
-        
-        <Card className='overflow-hidden transition-all hover:shadow-xl'>
-          <div className='grid gap-6 md:grid-cols-2'>
-            <div className='relative aspect-video overflow-hidden bg-gradient-to-br from-primary/20 to-chart-1/20 md:aspect-auto'>
-              <div className='flex size-full items-center justify-center text-6xl'>
-                🚀
-              </div>
-            </div>
-            <div className='flex flex-col justify-between p-6 md:p-8'>
-              <div>
-                <div className='mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary'>
-                  {featuredPost.category}
-                </div>
-                <h3 className='mb-4 text-2xl font-bold md:text-3xl'>
-                  {featuredPost.title}
-                </h3>
-                <p className='mb-6 text-muted-foreground'>
-                  {featuredPost.excerpt}
-                </p>
-              </div>
-              
-              <div>
-                <div className='mb-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground'>
-                  <div className='flex items-center gap-1.5'>
-                    <User className='size-4' />
-                    {featuredPost.author}
-                  </div>
-                  <div className='flex items-center gap-1.5'>
-                    <Calendar className='size-4' />
-                    {new Date(featuredPost.date).toLocaleDateString('en-US', { 
-                      month: 'short', 
-                      day: 'numeric', 
-                      year: 'numeric' 
-                    })}
-                  </div>
-                  <div className='flex items-center gap-1.5'>
-                    <Clock className='size-4' />
-                    {featuredPost.readTime}
-                  </div>
-                </div>
-                
-                <Button className='group w-full md:w-auto'>
-                  Read Full Article
-                  <ArrowRight className='ml-2 size-4 transition-transform group-hover:translate-x-1' />
-                </Button>
-              </div>
-            </div>
-          </div>
-        </Card>
-      </section>
-
-      {/* Recent Posts Grid */}
-      <section className='mb-16'>
-        <div className='mb-8'>
-          <h2 className='text-3xl font-bold tracking-tight'>Recent Articles</h2>
-          <p className='mt-2 text-muted-foreground'>Fresh content from our writers</p>
-        </div>
-        
-        <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
-          {recentPosts.map((post) => (
-            <Card key={post.id} className='group flex flex-col transition-all hover:shadow-xl'>
-              <div className='relative aspect-video overflow-hidden rounded-t-xl bg-gradient-to-br from-primary/10 to-chart-2/10'>
-                <div className='flex size-full items-center justify-center text-4xl'>
-                  {post.id === 2 ? '📘' : post.id === 3 ? '🎨' : '⚡'}
-                </div>
-              </div>
-              
-              <CardHeader>
-                <div className='mb-2 text-xs font-medium text-primary'>
-                  {post.category}
-                </div>
-                <CardTitle className='line-clamp-2 text-xl transition-colors group-hover:text-primary'>
-                  {post.title}
-                </CardTitle>
-                <CardDescription className='line-clamp-2'>
-                  {post.excerpt}
-                </CardDescription>
-              </CardHeader>
-              
-              <CardContent className='mt-auto'>
-                <div className='mb-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground'>
-                  <div className='flex items-center gap-1'>
-                    <User className='size-3' />
-                    {post.author}
-                  </div>
-                  <div className='flex items-center gap-1'>
-                    <Clock className='size-3' />
-                    {post.readTime}
-                  </div>
-                </div>
-                
-                <Button variant='ghost' className='group/btn w-full justify-start p-0 text-primary'>
-                  Read More
-                  <ArrowRight className='ml-2 size-4 transition-transform group-hover/btn:translate-x-1' />
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-        
-        <div className='mt-8 text-center'>
-          <Button variant='outline' size='lg'>
-            View All Articles
-            <ArrowRight className='ml-2 size-4' />
+          <Button variant='outline' size='sm'>
+            View all
+            <ChevronRight className='ml-1 size-4' />
           </Button>
         </div>
-      </section>
 
-      {/* Categories Section */}
-      <section className='mb-16'>
-        <div className='mb-8'>
-          <h2 className='text-3xl font-bold tracking-tight'>Explore Topics</h2>
-          <p className='mt-2 text-muted-foreground'>Browse articles by category</p>
-        </div>
-        
-        <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
-          {categories.map((category) => (
-            <Card 
-              key={category.name} 
-              className='group cursor-pointer transition-all hover:border-primary hover:shadow-lg'
+        <div className='space-y-3'>
+          {recentPosts.map((post) => (
+            <article
+              key={post.id}
+              className='group rounded-lg border bg-card transition-all hover:border-primary hover:shadow-md'
             >
-              <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-4'>
-                <div className='flex items-center gap-3'>
-                  <div className='text-3xl'>{category.icon}</div>
-                  <div>
-                    <CardTitle className='text-base transition-colors group-hover:text-primary'>
-                      {category.name}
-                    </CardTitle>
-                    <CardDescription className='text-xs'>
-                      {category.count} articles
-                    </CardDescription>
+              <a href={`#${post.slug}`} className='block p-6'>
+                <div className='flex items-start justify-between gap-6'>
+                  <div className='flex-1'>
+                    <div className='mb-2 flex items-center gap-2 text-sm'>
+                      <span className='rounded bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground'>
+                        {post.category}
+                      </span>
+                      <span className='text-muted-foreground'>·</span>
+                      <div className='flex items-center gap-1 text-muted-foreground'>
+                        <Clock className='size-3.5' />
+                        {post.readTime}
+                      </div>
+                    </div>
+
+                    <h3 className='mb-2 text-lg font-semibold leading-snug transition-colors group-hover:text-primary'>
+                      {post.title}
+                    </h3>
+
+                    <p className='mb-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground'>{post.excerpt}</p>
+
+                    <div className='flex items-center gap-3 text-sm text-muted-foreground'>
+                      <span>{post.author}</span>
+                      <span>·</span>
+                      <time dateTime={post.date}>
+                        {new Date(post.date).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric'
+                        })}
+                      </time>
+                    </div>
+                  </div>
+
+                  <div className='flex items-center'>
+                    <ChevronRight className='size-5 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary' />
                   </div>
                 </div>
-                <ArrowRight className='size-5 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary' />
-              </CardHeader>
-            </Card>
+              </a>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Newsletter Section */}
+      {/* Documentation-style CTA */}
       <section className='mb-16'>
-        <Card className='relative overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 to-chart-1/10'>
-          <CardHeader className='text-center'>
-            <div className='mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10'>
-              <Sparkles className='size-8 text-primary' />
-            </div>
-            <CardTitle className='text-2xl md:text-3xl'>
-              Never Miss an Update
-            </CardTitle>
-            <CardDescription className='mx-auto max-w-xl text-base'>
-              Subscribe to our newsletter and get the latest articles, tutorials, and insights delivered directly to your inbox.
-            </CardDescription>
-          </CardHeader>
-          
-          <CardContent className='flex flex-col items-center gap-4 sm:flex-row sm:justify-center'>
-            <input
-              type='email'
-              placeholder='Enter your email'
-              className='h-10 w-full max-w-sm rounded-md border border-input bg-background px-4 text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-80'
-            />
-            <Button size='lg' className='w-full sm:w-auto'>
-              Subscribe
-              <ArrowRight className='ml-2 size-4' />
+        <div className='rounded-xl border bg-muted/30 p-10 text-center'>
+          <div className='mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10'>
+            <FileText className='size-7 text-primary' />
+          </div>
+          <h2 className='mb-3 text-2xl font-semibold'>Looking for something specific?</h2>
+          <p className='mx-auto mb-6 max-w-xl text-muted-foreground'>
+            Can&apos;t find what you&apos;re looking for? Try our advanced search or browse our complete documentation.
+          </p>
+          <div className='flex flex-wrap items-center justify-center gap-3'>
+            <Button size='lg' className='gap-2'>
+              <Search className='size-4' />
+              Advanced Search
             </Button>
-          </CardContent>
-          
-          {/* Decorative elements */}
-          <div className='absolute -right-12 -top-12 size-48 rounded-full bg-primary/10 blur-3xl' />
-          <div className='absolute -bottom-12 -left-12 size-48 rounded-full bg-chart-1/10 blur-3xl' />
-        </Card>
+            <Button size='lg' variant='outline' className='gap-2'>
+              <BookOpen className='size-4' />
+              View All Documentation
+            </Button>
+          </div>
+        </div>
       </section>
     </div>
   )
